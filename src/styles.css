@@ -1,0 +1,115 @@
+:root {
+  --bg: #f4f3ef;
+  --surface: #ffffff;
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --border: #e2e0da;
+  --wall: #2b2b2e;
+  --floor: #fbfaf7;
+  --carve: #e9e6df;
+  --head: #f5b83d;
+  --searched: rgba(47, 111, 237, 0.16);
+  --frontier: rgba(47, 111, 237, 0.45);
+  --path: #2f6fed;
+  --start: #1f9d55;
+  --end: #e5484d;
+  --ok: #1f9d55;
+  --warn: #b4540d;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111214;
+    --surface: #1a1b1f;
+    --text: #ececee;
+    --muted: #9a9aa2;
+    --border: #2a2b31;
+    --wall: #d6d6dc;
+    --floor: #17181c;
+    --carve: #23252b;
+    --head: #f5b83d;
+    --searched: rgba(108, 156, 255, 0.18);
+    --frontier: rgba(108, 156, 255, 0.5);
+    --path: #6c9cff;
+    --start: #4ade80;
+    --end: #ff6b6f;
+    --ok: #4ade80;
+    --warn: #f0a35e;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.45 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  display: flex;
+  justify-content: center;
+  padding: 40px 16px;
+}
+main { width: 100%; max-width: 980px; display: grid; grid-template-columns: 1fr 280px; gap: 24px; align-items: start; }
+@media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+
+header { grid-column: 1 / -1; }
+h1 { margin: 0; font-size: 26px; font-weight: 650; letter-spacing: -0.02em; }
+.sub { margin: 4px 0 0; color: var(--muted); }
+
+.stage {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  justify-content: center;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.05);
+}
+canvas { display: block; max-width: 100%; }
+
+aside { display: flex; flex-direction: column; gap: 18px; }
+.group { display: flex; flex-direction: column; gap: 8px; }
+.label { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+
+.segmented { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--carve); border-radius: 10px; padding: 3px; gap: 3px; }
+.segmented button { height: 32px; border: 0; background: transparent; color: var(--muted); }
+.segmented button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+
+select, button {
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+select { width: 100%; }
+button:hover:not(:disabled), select:hover { border-color: var(--muted); }
+.segmented button:hover { border-color: transparent; color: var(--text); }
+button.primary { background: var(--text); border-color: var(--text); color: var(--bg); }
+button.primary:hover:not(:disabled) { opacity: 0.88; }
+button:disabled { opacity: 0.4; cursor: default; }
+button:focus-visible, select:focus-visible { outline: 2px solid var(--path); outline-offset: 2px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+input[type="range"] { width: 100%; accent-color: var(--path); }
+
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.stat { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+.stat .v { font-size: 22px; font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.stat .k { font-size: 12px; color: var(--muted); }
+
+.status { min-height: 1.4em; color: var(--muted); margin: 0; }
+
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+th { text-align: left; color: var(--muted); font-weight: 500; padding: 4px 6px; border-bottom: 1px solid var(--border); }
+td { padding: 7px 6px; border-bottom: 1px solid var(--border); }
+td:not(:first-child), th:not(:first-child) { text-align: right; }
+tbody tr { cursor: pointer; }
+tbody tr:hover td { background: var(--carve); }
+.best { color: var(--ok); font-weight: 600; }
+.worse { color: var(--warn); }
+  
