@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Maze } from './maze/maze';
 import { type AlgoKey, type Result, ALGOS, ALGO_KEYS, SOLVERS, measure } from './maze/solvers';
 import { type View, draw } from './maze/draw';
+import { Button, Paper } from './design';
 
 const SIZES = [8, 16, 24, 32, 40];
 const SPEEDS = [1, 2, 3, 5, 8, 14, 30, 80]; // steps per frame
@@ -132,65 +133,75 @@ export default function App() {
   const shortest = Math.min(...values.map((r) => r.length));
 
   return (
-    <main>
-      <header>
-        <h1>Maze Generator &amp; Solver</h1>
-        <p className="sub">Carve a random maze, then watch depth-first search, breadth-first search and A* find the way out.</p>
+    <Paper>
+      <header className="bar">
+        <div>
+          <p className="label"><span className="label__mark" />Graph search</p>
+          <h1>Maze Solver</h1>
+          <p className="sub">Carve a random maze, then watch depth-first search, breadth-first search and A* find the way out.</p>
+        </div>
+        <a className="code-link" href="https://github.com/himeshahuja/maze-solver" target="_blank" rel="noreferrer">Code</a>
       </header>
 
-      <div className="stage"><canvas ref={canvas} /></div>
+      <main className="layout">
+        <div className="stage"><canvas ref={canvas} role="img" aria-label="The maze, the cells searched so far, and the path found" /></div>
 
-      <aside>
-        <div className="group">
-          <span className="label">Maze</span>
-          <select aria-label="Maze size" value={size} onChange={(e) => { const n = +e.target.value; setSize(n); newMaze(n); }}>
-            {SIZES.map((s) => <option key={s} value={s}>{s} × {s}</option>)}
-          </select>
-          <button className="primary" onClick={() => newMaze(size)}>New maze</button>
-        </div>
-
-        <div className="group">
-          <span className="label">Solver</span>
-          <div className="segmented" role="group" aria-label="Algorithm">
-            {ALGO_KEYS.map((key) => (
-              <button key={key} aria-pressed={algo === key} onClick={() => setAlgo(key)}>{ALGOS[key].name}</button>
-            ))}
+        <aside>
+          <div className="group">
+            <span className="label">Maze</span>
+            <div className="row">
+              <span className="select">
+                <select className="field__input" aria-label="Maze size" value={size} onChange={(e) => { const n = +e.target.value; setSize(n); newMaze(n); }}>
+                  {SIZES.map((s) => <option key={s} value={s}>{s} × {s}</option>)}
+                </select>
+              </span>
+              <Button type="button" variant="secondary" onClick={() => newMaze(size)}>New maze</Button>
+            </div>
           </div>
-          <div className="row">
-            <button disabled={!ready} onClick={() => solve(algo)}>Solve</button>
-            <button disabled={!ready} onClick={compareAll}>Compare all</button>
+
+          <div className="group">
+            <span className="label">Solver</span>
+            <div className="segmented" role="group" aria-label="Algorithm">
+              {ALGO_KEYS.map((key) => (
+                <button key={key} type="button" aria-pressed={algo === key} onClick={() => setAlgo(key)}>{ALGOS[key].name}</button>
+              ))}
+            </div>
+            <div className="row">
+              <Button type="button" disabled={!ready} onClick={() => solve(algo)}>Solve</Button>
+              <Button type="button" variant="secondary" disabled={!ready} onClick={compareAll}>Compare all</Button>
+            </div>
           </div>
-        </div>
 
-        <div className="group">
-          <span className="label">Speed</span>
-          <input type="range" min="1" max="8" value={speed} aria-label="Animation speed" onChange={(e) => setSpeed(+e.target.value)} />
-        </div>
+          <div className="group">
+            <span className="label">Speed</span>
+            <input type="range" min="1" max="8" value={speed} aria-label="Animation speed" onChange={(e) => setSpeed(+e.target.value)} />
+          </div>
 
-        <div className="stats">
-          <div className="stat"><div className="v">{visited.toLocaleString()}</div><div className="k">cells searched</div></div>
-          <div className="stat"><div className="v">{length == null ? '–' : length.toLocaleString()}</div><div className="k">path length</div></div>
-        </div>
-        <p className="status">{status}</p>
+          <div className="stats">
+            <div className="stat"><div className="v">{visited.toLocaleString()}</div><div className="k">cells searched</div></div>
+            <div className="stat"><div className="v">{length == null ? '–' : length.toLocaleString()}</div><div className="k">path length</div></div>
+          </div>
+          <p className="status">{status}</p>
 
-        {results.size > 0 && (
-          <table>
-            <thead><tr><th>Algorithm</th><th>Searched</th><th>Path</th></tr></thead>
-            <tbody>
-              {ALGO_KEYS.filter((k) => results.has(k)).map((key) => {
-                const r = results.get(key)!;
-                return (
-                  <tr key={key} style={key === active ? { fontWeight: 600 } : undefined} onClick={() => solve(key)}>
-                    <td>{ALGOS[key].name}</td>
-                    <td className={r.searched === best ? 'best' : ''}>{r.searched}</td>
-                    <td className={r.length === shortest ? '' : 'worse'}>{r.length}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        )}
-      </aside>
-    </main>
+          {results.size > 0 && (
+            <table>
+              <thead><tr><th>Algorithm</th><th>Searched</th><th>Path</th></tr></thead>
+              <tbody>
+                {ALGO_KEYS.filter((k) => results.has(k)).map((key) => {
+                  const r = results.get(key)!;
+                  return (
+                    <tr key={key} className={key === active ? 'is-current' : undefined} onClick={() => solve(key)}>
+                      <td>{ALGOS[key].name}</td>
+                      <td className={r.searched === best ? 'best' : ''}>{r.searched}</td>
+                      <td className={r.length === shortest ? '' : 'worse'}>{r.length}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          )}
+        </aside>
+      </main>
+    </Paper>
   );
 }

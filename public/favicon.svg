@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect x="2" y="2" width="28" height="28" rx="6" fill="#16171b"/>
-  <path d="M7 7h18v6H13v6h12v6H7" fill="none" stroke="#ececee" stroke-width="2.4" stroke-linecap="square"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Maze Solver</title>
+  <rect width="64" height="64" rx="2" fill="#12261A"/>
+  <path d="M21 10H54V54M43 54H10V10M21 10V43M32 21V43M32 21H54M43 32V54M21 32H27" fill="none" stroke="#E8DFCB" stroke-width="3" stroke-linecap="square"/>
+  <path d="M15.5 6V48.5H37.5V26.5H48.5V58" fill="none" stroke="#CDEB3B" stroke-width="4" stroke-linejoin="round"/>
 </svg>

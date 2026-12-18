@@ -40,16 +40,18 @@ export function draw(ctx: CanvasRenderingContext2D, { maze, searched, path, path
     }
   }
 
-  // Start and goal.
+  // Start (a circle) and goal (a square): told apart by shape as well as colour.
   const pad = Math.max(2, cell * 0.22);
   ctx.fillStyle = css('--start');
-  roundRect(pad, pad, cell - 2 * pad, cell - 2 * pad, cell * 0.18);
+  ctx.beginPath();
+  ctx.arc(cell / 2, cell / 2, cell / 2 - pad, 0, Math.PI * 2);
+  ctx.fill();
   ctx.fillStyle = css('--end');
-  roundRect((n - 1) * cell + pad, (n - 1) * cell + pad, cell - 2 * pad, cell - 2 * pad, cell * 0.18);
+  roundRect((n - 1) * cell + pad, (n - 1) * cell + pad, cell - 2 * pad, cell - 2 * pad, 2);
 
   if (head >= 0) {
     ctx.fillStyle = css('--head');
-    roundRect((head % n) * cell + pad, Math.floor(head / n) * cell + pad, cell - 2 * pad, cell - 2 * pad, cell * 0.18);
+    roundRect((head % n) * cell + pad, Math.floor(head / n) * cell + pad, cell - 2 * pad, cell - 2 * pad, 2);
   }
 
   // Walls.
@@ -75,10 +77,15 @@ export function draw(ctx: CanvasRenderingContext2D, { maze, searched, path, path
     ctx.beginPath();
     ctx.moveTo(cx(path[0]), cy(path[0]));
     for (let k = 1; k <= segs; k++) ctx.lineTo(cx(path[k]), cy(path[k]));
-    ctx.strokeStyle = css('--path');
-    ctx.lineWidth = Math.max(2, cell * 0.24);
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
+    // An ink casing under the spark line, so it holds up on any floor.
+    const w = Math.max(2, cell * 0.24);
+    ctx.strokeStyle = css('--wall');
+    ctx.lineWidth = w + 3;
+    ctx.stroke();
+    ctx.strokeStyle = css('--path');
+    ctx.lineWidth = w;
     ctx.stroke();
   }
   ctx.restore();

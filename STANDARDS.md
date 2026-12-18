@@ -159,12 +159,13 @@ Checked against this standard on 2026-12-18.
 
 **Already standard**
 
+- **Name:** `maze-solver` / Maze Solver everywhere in this repo, including the HTML `<title>` and the page heading (the portfolio README still says "Maze Generator and Solver").
 - **Stack and deploy:** React + TypeScript + Vite, Vitest, `deploy.yml`.
+- **Design:** Cardstock & Forest via `src/design/`; the canvas reads the same tokens. Searched cells are a moss wash, the path is spark with an ink casing, and start and goal differ by shape (circle and square).
+- **Favicon:** `public/favicon.svg`, redrawn to section 3.
+- **Demo GIF:** `docs/demo.gif` carves a maze, solves it with BFS and A*, and compares all three.
+- **README:** follows the section 5 template.
 
 **To do**
 
-- [ ] **Name:** the README and portfolio card say Maze Solver, but the HTML `<title>` says "Maze Generator & Solver" and the portfolio README says "Maze Generator and Solver". Use Maze Solver everywhere.
-- [ ] **Design:** not yet on Cardstock & Forest. It uses its own palette and system fonts. There is no `src/design/` folder and the app is not wrapped in `<Paper>`.
-- [ ] **Favicon:** `public/favicon.svg` exists; redraw it to section 3.
-- [ ] **Demo GIF:** none. Add `docs/demo.gif`.
-- [ ] **README:** sections are What you can do / How it works / Development. Rename to Usage / Implementation / Development and add the header.
+- Nothing outstanding.
